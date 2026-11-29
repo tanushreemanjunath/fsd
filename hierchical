@@ -46,3 +46,12 @@ router.get('/:id', function(req, res) {
 });
 
 module.exports = router;
+
+
+
+
+http://localhost:3000/api/users     	List of all users	Child router root route
+http://localhost:3000/api/users/101	    User ID: 101	Route parameter :id
+http://localhost:3000/	                Welcome to Express	Existing home route
+http://localhost:3000/users         	respond with a resource	Existing users route
+   
