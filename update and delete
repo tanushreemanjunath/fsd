@@ -1,0 +1,41 @@
+ 1  var express = require('express');
+ 2  var router = express.Router();
+ 3  var Student = require('../models/Student');
+ 4
+ 5  // UPDATE - Update student details
+ 6  router.put('/update', function(req, res) {
+ 7      Student.findOneAndUpdate(
+ 8          { usn: req.body.usn },
+ 9          {
+10              name: req.body.name,
+11              email: req.body.email,
+12              age: req.body.age
+13          },
+14          { new: true }
+15      )
+16      .then(function(student) {
+17          if (!student) {
+18              return res.send('Student not found');
+19          }
+20          res.send('Student updated successfully');
+21      })
+22      .catch(function(err) {
+23          res.status(500).send(err.message);
+24      });
+25  });
+26
+27  // DELETE - Delete a student
+28  router.delete('/delete', function(req, res) {
+29      Student.findOneAndDelete({ usn: req.body.usn })
+30      .then(function(student) {
+31          if (!student) {
+32              return res.send('Student not found');
+33          }
+34          res.send('Student deleted successfully');
+35      })
+36      .catch(function(err) {
+37          res.status(500).send(err.message);
+38      });
+39  });
+40
+41  module.exports = router;
