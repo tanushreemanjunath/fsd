@@ -65,3 +65,7 @@ module.exports = router;
 •	Method: POST
 •	URL: http://localhost:3000/users/add
 •	Select Body → raw → JSON
+
+•	Method: GET
+•	URL: http://localhost:3000/users/all
+•	Click Send
