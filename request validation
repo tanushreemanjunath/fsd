@@ -1,0 +1,34 @@
+A. JSON body parsing — line 17
+Find the middleware section and confirm this line is present:
+app.use(express.json());
+This allows Express to read JSON data sent in the POST request body.
+B. Users router — line 23
+Find the route mounting section and confirm this line is present:
+app.use('/users', usersRouter);
+
+
+users.js:
+
+const { body, validationResult } = require('express-validator');
+
+// POST route with validation
+router.post('/register',
+    body('name').notEmpty().withMessage('Name is required'),
+    body('email').isEmail().withMessage('Enter a valid email'),
+    body('age').isInt({ min: 18 }).withMessage('Age must be 18 or above'),
+    function(req, res) {
+        const errors = validationResult(req);
+
+        if (!errors.isEmpty()) {
+            return res.status(400).json({ errors: errors.array() });
+        }
+
+        res.send('Student registered successfully');
+    }
+);
+
+
+•	Method: POST
+•	URL: http://localhost:3000/users/register
+•	Select Body → raw → JSON
+
